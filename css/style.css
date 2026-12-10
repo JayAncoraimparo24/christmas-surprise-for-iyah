@@ -274,3 +274,9 @@ body::after {
 .icon-btn { border-color: rgba(216, 185, 120, .35); }
 .polaroid { box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .6); }
 .controls { top: calc(4.6rem + env(safe-area-inset-top)); }
+
+/* ---------- Photo gallery ---------- */
+.gallery-nav { display: flex; align-items: center; gap: 1rem; }
+.gallery-nav__count { min-width: 3.5rem; font: 600 1.25rem 'Caveat', var(--font-display); color: var(--gold); }
+.polaroid__photo img { transition: opacity .18s ease; touch-action: pan-y; }
+.polaroid__photo img.is-swapping { opacity: 0; }

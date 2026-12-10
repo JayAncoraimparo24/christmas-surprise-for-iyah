@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const PHOTO_PATH = 'assets/images/iyah-photo.jpg';
+  const PHOTO_PATHS = ['assets/images/iyah-photo.jpg', 'assets/images/iyah-photo-2.jpg'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (selector) => document.querySelector(selector);
   const scenes = [...document.querySelectorAll('.scene')];
@@ -165,16 +165,52 @@
   audio.addEventListener('pause', () => { musicButton.dataset.state = 'paused'; musicButton.setAttribute('aria-label', 'Play Christmas music'); });
 
   /* ---------- Photo (optional, falls back to illustration) ---------- */
-  function loadPhoto() {
-    const probe = new Image();
-    probe.onload = () => {
-      const photo = $('#photo-image');
-      photo.src = PHOTO_PATH;
-      photo.hidden = false;
-      $('#photo-fallback').setAttribute('hidden', ''); // SVG elements have no .hidden property
-    };
-    probe.src = PHOTO_PATH;
+  // To add a photo: put the file in assets/images/ and add its path to PHOTO_PATHS.
+  const photoElement = $('#photo-image');
+  const galleryNav = $('#gallery-nav');
+  let availablePhotos = [];
+  let photoIndex = 0;
+
+  function showPhoto(index) {
+    photoIndex = (index + availablePhotos.length) % availablePhotos.length;
+    photoElement.classList.add('is-swapping');
+    setTimeout(() => {
+      photoElement.src = availablePhotos[photoIndex];
+      photoElement.alt = `Photo of Iyah (${photoIndex + 1} of ${availablePhotos.length})`;
+      $('#photo-count').textContent = `${photoIndex + 1} / ${availablePhotos.length}`;
+      photoElement.classList.remove('is-swapping');
+    }, reducedMotion.matches ? 0 : 180);
   }
+
+  async function loadPhotos() {
+    const probes = PHOTO_PATHS.map((path) => new Promise((resolve) => {
+      const probe = new Image();
+      probe.onload = () => resolve(path);
+      probe.onerror = () => resolve(null);
+      probe.src = path;
+    }));
+    availablePhotos = (await Promise.all(probes)).filter(Boolean);
+    if (!availablePhotos.length) return;
+    photoElement.src = availablePhotos[0];
+    photoElement.alt = `Photo of Iyah (1 of ${availablePhotos.length})`;
+    photoElement.hidden = false;
+    $('#photo-fallback').setAttribute('hidden', ''); // SVG elements have no .hidden property
+    galleryNav.hidden = availablePhotos.length < 2;
+    $('#photo-count').textContent = `1 / ${availablePhotos.length}`;
+  }
+
+  $('#photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+  $('#photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
+  // Swipe on the polaroid for touch users
+  let swipeStartX = null;
+  const polaroid = document.querySelector('.polaroid');
+  polaroid.addEventListener('pointerdown', (event) => { swipeStartX = event.clientX; });
+  polaroid.addEventListener('pointerup', (event) => {
+    if (swipeStartX === null || availablePhotos.length < 2) return;
+    const distance = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(distance) > 40) showPhoto(photoIndex + (distance < 0 ? 1 : -1));
+  });
 
   /* ---------- Interactions ---------- */
   const giftButton = $('#gift-button');
@@ -238,5 +274,5 @@
   resizeSnow();
   syncSnow();
   buildLights();
-  loadPhoto();
+  loadPhotos();
 })();
