@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Christmas Surprise for Iyah</title>
+  <meta name="description" content="A little Christmas and New Year surprise for Iyah.">
+  <meta name="theme-color" content="#173B32">
+  <link rel="icon" type="image/svg+xml" href="assets/images/envelope.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="welcome">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="lights" class="lights" aria-hidden="true"></div>
+  <div id="hearts" class="hearts" aria-hidden="true"></div>
+
+  <!-- Music: off by default, local file, no autoplay -->
+  <div class="controls" role="group" aria-label="Music controls">
+    <button id="music-toggle" class="icon-btn" type="button" data-state="paused" aria-label="Play Christmas music">
+      <i data-lucide="play" class="icon-play" aria-hidden="true"></i>
+      <i data-lucide="pause" class="icon-pause" aria-hidden="true"></i>
+    </button>
+    <button id="mute-toggle" class="icon-btn" type="button" data-state="sound" aria-label="Mute music">
+      <i data-lucide="volume-2" class="icon-sound" aria-hidden="true"></i>
+      <i data-lucide="volume-x" class="icon-muted" aria-hidden="true"></i>
+    </button>
+  </div>
+  <audio id="bg-music" src="assets/music/christmas-instrumental.mp3" loop preload="none"></audio>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+  <button id="skip-button" class="skip" type="button">
+    Skip animation <i data-lucide="arrow-right" aria-hidden="true"></i>
+  </button>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 200 125">
+        <path d="M0 100 Q100 70 190 30" fill="none" stroke="#3b7a66" stroke-width="3" stroke-linecap="round"/>
+        <path fill="none" stroke="#2f6b58" stroke-width="5" stroke-linecap="round"
+          d="M20 93 L28 67 M45 84 L53 58 M70 75 L78 49 M95 65 L103 39 M120 55 L128 29 M145 46 L153 20 M170 37 L178 11
+             M20 93 L30 117 M45 84 L55 108 M70 75 L80 99 M95 65 L105 89 M120 55 L130 79 M145 46 L155 70 M170 37 L180 61"/>
+        <circle cx="36" cy="86" r="5" fill="#B83E4A"/><circle cx="46" cy="92" r="5" fill="#B83E4A"/><circle cx="40" cy="76" r="5" fill="#B83E4A"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="stage">
+    <!-- A. Welcome -->
+    <section class="scene" id="scene-welcome" data-scene="welcome" aria-labelledby="welcome-title">
+      <svg class="sprig sprig--left" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="sprig sprig--right" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="scene__inner welcome">
+        <div class="welcome__text">
+          <p class="eyebrow reveal" style="--i:0">A LITTLE CHRISTMAS SURPRISE</p>
+          <h1 id="welcome-title" class="title reveal" style="--i:1" tabindex="-1" data-title>For <em class="name">Iyah</em> ❤️</h1>
+          <p class="lead reveal" style="--i:2">I prepared something special for you. I hope this little surprise makes you smile.</p>
+          <button class="btn btn--primary reveal" style="--i:3" type="button" data-action="start" data-focus>
+            <i data-lucide="gift" aria-hidden="true"></i> Open Your Surprise
+          </button>
+        </div>
+        <!-- Hand-drawn style wreath: slightly uneven rings, berries and a bow -->
+        <svg class="wreath reveal" style="--i:2" viewBox="0 0 240 240" aria-hidden="true">
+          <circle cx="120" cy="122" r="76" fill="none" stroke="#2a5f4e" stroke-width="30" stroke-dasharray="7 3" stroke-linecap="round" transform="rotate(8 120 122)"/>
+          <circle cx="118" cy="120" r="72" fill="none" stroke="#3b7a66" stroke-width="18" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <g fill="#B83E4A"><circle cx="58" cy="92" r="5"/><circle cx="66" cy="99" r="4"/><circle cx="184" cy="80" r="5"/><circle cx="192" cy="150" r="4.5"/><circle cx="96" cy="190" r="5"/><circle cx="104" cy="198" r="3.5"/><circle cx="150" cy="48" r="4"/></g>
+          <g transform="translate(120 200) rotate(-4)">
+            <path d="M0 0C-30 -22 -44 6 -20 14C-10 17 -2 8 0 0Z" fill="#B83E4A"/>
+            <path d="M0 0C30 -22 46 4 22 14C12 17 2 8 0 0Z" fill="#a2353f"/>
+            <path d="M-3 4L-16 34M3 4L18 32" stroke="#B83E4A" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="0" cy="3" r="6" fill="#c9515c"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- B. Gift -->
+    <section class="scene" id="scene-gift" data-scene="gift" aria-labelledby="gift-title" hidden>
+      <div class="scene__inner">
+        <h2 id="gift-title" class="subtitle reveal" style="--i:0" tabindex="-1" data-title>Something is waiting for you</h2>
+        <button id="gift-button" class="gift reveal" style="--i:1" type="button" aria-label="Open the gift" data-focus>
+          <span class="gift__glow"></span>
+          <span class="gift__peek"></span>
+          <span class="gift__box"><span class="gift__band"></span></span>
+          <span class="gift__lid">
+            <span class="gift__band"></span>
+            <svg class="gift__bow" viewBox="0 0 90 50" aria-hidden="true">
+              <ellipse cx="28" cy="26" rx="22" ry="12" transform="rotate(-18 28 26)" fill="#D8B978" stroke="#b8975a" stroke-width="2"/>
+              <ellipse cx="62" cy="26" rx="22" ry="12" transform="rotate(18 62 26)" fill="#D8B978" stroke="#b8975a" stroke-width="2"/>
+              <circle cx="45" cy="30" r="8" fill="#e6cb91" stroke="#b8975a" stroke-width="2"/>
+            </svg>
+          </span>
+        </button>
+        <p class="hint reveal" style="--i:2">Tap the gift to open it</p>
+      </div>
+    </section>
+
+    <!-- C. Envelope -->
+    <section class="scene" id="scene-envelope" data-scene="envelope" aria-labelledby="envelope-title" hidden>
+      <div class="scene__inner">
+        <h2 id="envelope-title" class="subtitle reveal" style="--i:0" tabindex="-1" data-title>A letter, just for you</h2>
+        <button id="envelope-button" class="envelope reveal" style="--i:1" type="button" aria-label="Open the envelope" data-focus>
+          <span class="envelope__back"></span>
+          <span class="envelope__paper"></span>
+          <span class="envelope__front"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__seal"><i data-lucide="heart" aria-hidden="true"></i></span>
+        </button>
+        <p class="hint reveal" style="--i:2">Tap the envelope to read it</p>
+      </div>
+    </section>
+
+    <!-- D. Message (approved text, do not edit without permission) -->
+    <section class="scene scene--tall" id="scene-letter" data-scene="letter" aria-labelledby="letter-title" hidden>
+      <div class="scene__inner">
+        <article class="letter reveal" style="--i:0">
+          <span class="letter__tape" aria-hidden="true"></span>
+          <i data-lucide="heart" class="letter__mark" aria-hidden="true"></i>
+          <h2 id="letter-title" class="letter__title" tabindex="-1" data-title>Merry Christmas and Happy New Year, Iyah! 🎄❤️</h2>
+          <p>I hope you have a wonderful Christmas filled with happiness and beautiful memories with your family and loved ones.</p>
+          <p>As you welcome another year, I wish you good health, more blessings, success, and happiness. I hope you achieve the things you've been working hard for and that more opportunities come your way.</p>
+          <p>I'm glad that our paths crossed during our OJT. I appreciate the conversations and little moments we shared. It was nice getting to know you, even for a short time.</p>
+          <p>I just wanted to send you this little Christmas surprise and wish you all the best. Keep pursuing your dreams, believe in yourself, and always take care.</p>
+          <p>Enjoy your holidays, Iyah! Wishing you a wonderful Christmas and a happy New Year! ❤️✨</p>
+        </article>
+        <button class="btn btn--primary reveal" style="--i:1" type="button" data-action="to-photo">
+          Continue <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- E. Photo -->
+    <section class="scene" id="scene-photo" data-scene="photo" aria-labelledby="photo-title" hidden>
+      <div class="scene__inner">
+        <h2 id="photo-title" class="subtitle reveal" style="--i:0" tabindex="-1" data-title>A little keepsake</h2>
+        <figure class="polaroid reveal" style="--i:1">
+          <span class="polaroid__tape" aria-hidden="true"></span>
+          <div class="polaroid__photo">
+            <img id="photo-image" alt="Photo of Iyah" hidden>
+            <svg id="photo-fallback" viewBox="0 0 240 300" role="img" aria-label="Christmas tree illustration">
+              <rect width="240" height="300" fill="#F8EFE3"/>
+              <path d="M120 54l-14 26h28zM120 70l-34 58h68zM120 112l-48 76h96zM120 160l-62 88h124z" fill="#173B32"/>
+              <rect x="110" y="246" width="20" height="26" fill="#252A30"/>
+              <path d="M120 30l4.5 9.5 10.5 1.3-7.7 7.2 2 10.4-9.3-5.1-9.3 5.1 2-10.4-7.7-7.2 10.5-1.3z" fill="#D8B978"/>
+              <circle cx="104" cy="118" r="5" fill="#B83E4A"/><circle cx="138" cy="150" r="5" fill="#D8B978"/>
+              <circle cx="96" cy="182" r="5" fill="#D8B978"/><circle cx="146" cy="214" r="5" fill="#B83E4A"/>
+              <circle cx="108" cy="226" r="5" fill="#B83E4A"/>
+              <g fill="#D8B978" opacity=".7"><circle cx="40" cy="60" r="2"/><circle cx="200" cy="90" r="2"/><circle cx="190" cy="40" r="1.5"/><circle cx="52" cy="140" r="1.5"/><circle cx="196" cy="170" r="2"/></g>
+            </svg>
+          </div>
+          <figcaption class="polaroid__caption">Merry Christmas, Iyah</figcaption>
+        </figure>
+        <button class="btn btn--primary reveal" style="--i:2" type="button" data-action="to-final">
+          Continue <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- F. Final -->
+    <section class="scene" id="scene-final" data-scene="final" aria-labelledby="final-title" hidden>
+      <svg class="sprig sprig--left" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="sprig sprig--right" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="scene__inner">
+        <svg class="final-heart reveal" style="--i:0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <h2 id="final-title" class="title title--sm reveal" style="--i:1" tabindex="-1" data-title>Once Again, Merry Christmas and Happy New Year, Iyah! 🎄❤️</h2>
+        <p class="lead reveal" style="--i:2">Wishing you happiness and beautiful moments in the year ahead.</p>
+        <div class="divider reveal" style="--i:3" aria-hidden="true"><i data-lucide="snowflake"></i></div>
+        <button class="btn btn--ghost reveal" style="--i:4" type="button" data-action="replay">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i> Replay Surprise
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
