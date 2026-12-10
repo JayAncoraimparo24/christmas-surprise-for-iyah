@@ -355,3 +355,19 @@ body[data-scene="memories"] .skip { display: none; }
   .btn { width: 100%; max-width: 20rem; }
   .button-row .btn { width: auto; }
 }
+
+/* ---------- Memories: one hero photo, two supporting, gentle drop-in ---------- */
+.memories__grid { animation: none; grid-template-columns: 1fr 1fr; gap: 1.1rem; max-width: 24rem; align-items: start; }
+.memory { --tilt: 0deg; transform: rotate(var(--tilt)); transition: transform .25s var(--ease); animation: drop-in .7s var(--ease) backwards; }
+.memory:nth-child(1) { --tilt: -2.5deg; animation-delay: .5s; }
+.memory:nth-child(2) { --tilt: 1deg; animation-delay: .2s; grid-column: 1 / -1; order: -1; padding-bottom: 38px; }
+.memory:nth-child(3) { --tilt: 2deg; animation-delay: .8s; }
+.memory:hover { transform: rotate(0deg) translateY(-4px); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(22px) rotate(calc(var(--tilt) + 5deg)); } }
+@media (min-width: 820px) {
+  .memories__grid { grid-template-columns: 1.5fr 1fr; grid-template-rows: auto auto; max-width: 52rem; gap: 1.5rem 2rem; }
+  .memory:nth-child(2) { grid-column: 1; grid-row: 1 / span 2; order: 0; }
+  .memory:nth-child(1) { grid-column: 2; grid-row: 1; }
+  .memory:nth-child(3) { grid-column: 2; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .memory { animation: none; transform: none !important; } }
