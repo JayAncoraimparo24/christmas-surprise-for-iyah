@@ -232,3 +232,6 @@ body[data-scene="letter"] .skip, body[data-scene="photo"] .skip, body[data-scene
 .subtitle { font-style: italic; }
 .skip { font-family: 'Caveat', var(--font-body); font-size: 1.2rem; font-weight: 600; }
 .letter p { font-size: 1.06rem; line-height: 1.85; }
+
+/* ---------- Letter body: warm serif ---------- */
+.letter p { font-family: 'Lora', Georgia, serif; font-size: 1.08rem; line-height: 1.85; letter-spacing: .005em; }
