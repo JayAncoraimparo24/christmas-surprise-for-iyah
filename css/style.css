@@ -280,3 +280,27 @@ body::after {
 .gallery-nav__count { min-width: 3.5rem; font: 600 1.25rem 'Caveat', var(--font-display); color: var(--gold); }
 .polaroid__photo img { transition: opacity .18s ease; touch-action: pan-y; }
 .polaroid__photo img.is-swapping { opacity: 0; }
+
+/* ---------- Memories (end of the experience) ---------- */
+#scene-final { padding-bottom: 9rem; }
+.memories { width: 100%; margin-top: .5rem; }
+.memories__title { margin: 0 0 1.4rem; font: 600 1.6rem 'Caveat', var(--font-display); color: var(--gold); }
+.memories__grid { display: grid; grid-template-columns: 1fr; gap: 1.6rem; max-width: 20rem; margin: 0 auto; padding: 0; list-style: none; }
+.memory { padding: 10px 10px 30px; background: var(--white); border-radius: 3px; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .6); }
+.memory:nth-child(1) { transform: rotate(-2deg); }
+.memory:nth-child(2) { transform: rotate(1.6deg); }
+.memory:nth-child(3) { transform: rotate(-1deg); }
+.memory img { display: block; width: 100%; height: auto; }
+@media (min-width: 820px) {
+  #scene-final .scene__inner { max-width: 56rem; }
+  .memories__grid { grid-template-columns: repeat(3, 1fr); max-width: none; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .memory { transform: none !important; } }
+
+/* ---------- Memories as its own scene ---------- */
+#scene-final { padding-bottom: 5.5rem; }
+#scene-final .scene__inner { max-width: 38rem; }
+#scene-memories .scene__inner { max-width: 56rem; }
+body[data-scene="memories"] .skip { display: none; }
+.memories__title { margin: 0 0 .6rem; font-size: clamp(2rem, 7vw, 2.6rem); }
+.button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1rem; }

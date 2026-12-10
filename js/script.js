@@ -248,6 +248,7 @@
     start: () => leaveTo('gift', beginFlow()),
     'to-photo': () => leaveTo('photo', beginFlow()),
     'to-final': () => leaveTo('final', beginFlow()),
+    'to-memories': () => leaveTo('memories', beginFlow()),
     replay: () => { beginFlow(); resetExperience(); showScene('welcome'); },
   };
 

@@ -174,9 +174,28 @@
         <h2 id="final-title" class="title title--sm reveal" style="--i:1" tabindex="-1" data-title>Once Again, Merry Christmas and Happy New Year, Iyah! 🎄❤️</h2>
         <p class="lead reveal" style="--i:2">Wishing you happiness and beautiful moments in the year ahead.</p>
         <div class="divider reveal" style="--i:3" aria-hidden="true"><i data-lucide="snowflake"></i></div>
-        <button class="btn btn--ghost reveal" style="--i:4" type="button" data-action="replay">
+        <button class="btn btn--primary reveal" style="--i:4" type="button" data-action="to-memories">
+          Little memories <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn--ghost reveal" style="--i:5" type="button" data-action="replay">
           <i data-lucide="rotate-ccw" aria-hidden="true"></i> Replay Surprise
         </button>
+      </div>
+    </section>
+
+    <!-- G. Memories -->
+    <section class="scene scene--tall" id="scene-memories" data-scene="memories" aria-labelledby="memories-title" hidden>
+      <div class="scene__inner">
+        <h2 id="memories-title" class="memories__title reveal" style="--i:0" tabindex="-1" data-title>Little memories from our OJT</h2>
+        <ul class="memories__grid reveal" style="--i:1">
+          <li class="memory"><img src="assets/images/memory-1.jpg" alt="OJT memory: a selfie with a KitKat" loading="lazy"></li>
+          <li class="memory"><img src="assets/images/memory-2.jpg" alt="OJT memory: lunch together" loading="lazy"></li>
+          <li class="memory"><img src="assets/images/memory-3.jpg" alt="OJT memory: at the office" loading="lazy"></li>
+        </ul>
+        <div class="button-row reveal" style="--i:2">
+          <button class="btn btn--ghost" type="button" data-action="to-final"><i data-lucide="arrow-left" aria-hidden="true"></i> Back</button>
+          <button class="btn btn--ghost" type="button" data-action="replay"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Replay Surprise</button>
+        </div>
       </div>
     </section>
   </main>
