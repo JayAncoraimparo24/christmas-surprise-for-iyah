@@ -161,7 +161,7 @@
       const photo = $('#photo-image');
       photo.src = PHOTO_PATH;
       photo.hidden = false;
-      $('#photo-fallback').hidden = true;
+      $('#photo-fallback').setAttribute('hidden', ''); // SVG elements have no .hidden property
     };
     probe.src = PHOTO_PATH;
   }
