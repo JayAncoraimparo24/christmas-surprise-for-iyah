@@ -336,3 +336,22 @@ body[data-scene="memories"] .skip { display: none; }
 .letter { border-radius: 6px 14px 8px 12px; }
 .letter::before { border-radius: 3px 9px 4px 8px; }
 .memory, .polaroid { border-radius: 2px; }
+
+/* ---------- Readability and mobile polish ---------- */
+.eyebrow { font-size: .82rem; letter-spacing: .24em; }
+.hint { font-size: 1.5rem; }
+.skip { font-size: 1.3rem; min-height: 46px; }
+.gallery-nav__count { font-size: 1.4rem; }
+.lead { font-size: 1.12rem; }
+@media (max-width: 640px) {
+  .scene { padding: 5.5rem 1.1rem 5.5rem; }
+  .controls { top: calc(3.9rem + env(safe-area-inset-top)); right: .75rem; }
+  .icon-btn { width: 42px; height: 42px; }
+  .lights { height: 56px; }
+  .welcome { gap: 1rem; }
+  .welcome .title { font-size: clamp(2.4rem, 12vw, 3.2rem); }
+  .letter { padding: 1.7rem 1.3rem; }
+  .letter p { font-size: 1.05rem; line-height: 1.8; }
+  .btn { width: 100%; max-width: 20rem; }
+  .button-row .btn { width: auto; }
+}

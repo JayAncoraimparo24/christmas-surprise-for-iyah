@@ -115,8 +115,8 @@
         `<circle class="bulb-glow" cx="${cx}" cy="22" r="7" fill="${color}" style="animation-delay:${(i * 0.7) % 4.5}s"/>` +
         `<rect x="${cx - 2}" y="13" width="4" height="5" fill="#252A30"/>` +
         `<circle cx="${cx}" cy="22" r="4.5" fill="${color}"/>`;
-      // Every fifth segment gets a small hanging bauble
-      if (i % 5 === 3) {
+      // Every fifth segment (fewer on phones) gets a small hanging bauble
+      if (i % (width < 640 ? 9 : 5) === 3) {
         const bx = x + gap;
         const drop = 30 + (i % 3) * 8;
         bulbs +=
