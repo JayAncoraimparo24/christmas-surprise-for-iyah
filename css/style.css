@@ -235,3 +235,42 @@ body[data-scene="letter"] .skip, body[data-scene="photo"] .skip, body[data-scene
 
 /* ---------- Letter body: warm serif ---------- */
 .letter p { font-family: 'Lora', Georgia, serif; font-size: 1.08rem; line-height: 1.85; letter-spacing: .005em; }
+
+/* ---------- Craft details ---------- */
+/* Paper grain over the whole page: static, no animation */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hand-drawn underline under the name */
+.name { position: relative; display: inline-block; }
+.name::after {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: -.12em; height: .22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 20 2, 34 11, 56 6 S 96 3, 118 7' fill='none' stroke='%23D8B978' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Wax seal on the letter */
+.letter::after {
+  content: ""; position: absolute; z-index: 2; right: 1.4rem; bottom: -20px; width: 46px; height: 46px; border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8EFE3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z' transform='translate(4 4) scale(.67)'/%3E%3C/svg%3E") center / 100% no-repeat,
+    radial-gradient(circle at 35% 30%, #cf5964, var(--red) 60%, #8f2f39);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .35), inset 0 0 0 3px rgba(0, 0, 0, .08);
+}
+.scene--tall .btn { margin-top: 1.6rem; }
+
+/* Gift: soft ground shadow and ribbon edges */
+.gift::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -10px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .28); filter: blur(6px); z-index: 0; }
+.gift__band { box-shadow: inset 3px 0 0 rgba(255, 255, 255, .22), inset -3px 0 0 rgba(0, 0, 0, .12); }
+.gift__box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: rgba(0, 0, 0, .14); border-radius: 6px 6px 0 0; }
+
+/* Hanging baubles on the light string */
+.bauble { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.lights { height: 66px; }
+
+/* Calmer controls */
+.icon-btn { border-color: rgba(216, 185, 120, .35); }
+.polaroid { box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .6); }
+.controls { top: calc(4.6rem + env(safe-area-inset-top)); }

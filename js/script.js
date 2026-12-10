@@ -115,8 +115,18 @@
         `<circle class="bulb-glow" cx="${cx}" cy="22" r="7" fill="${color}" style="animation-delay:${(i * 0.7) % 4.5}s"/>` +
         `<rect x="${cx - 2}" y="13" width="4" height="5" fill="#252A30"/>` +
         `<circle cx="${cx}" cy="22" r="4.5" fill="${color}"/>`;
+      // Every fifth segment gets a small hanging bauble
+      if (i % 5 === 3) {
+        const bx = x + gap;
+        const drop = 30 + (i % 3) * 8;
+        bulbs +=
+          `<g class="bauble"><line x1="${bx}" y1="6" x2="${bx}" y2="${drop}" stroke="#D8B978" stroke-width="1"/>` +
+          `<circle cx="${bx}" cy="${drop + 8}" r="8" fill="${i % 2 ? '#B83E4A' : '#D8B978'}"/>` +
+          `<rect x="${bx - 2.5}" y="${drop - 1}" width="5" height="3" fill="#8a6f3a"/>` +
+          `<circle cx="${bx - 2.5}" cy="${drop + 5}" r="2" fill="#fff" opacity=".35"/></g>`;
+      }
     }
-    host.innerHTML = `<svg viewBox="0 0 ${width} 40" preserveAspectRatio="xMinYMin slice"><path d="${wire}" fill="none" stroke="#252A30" stroke-width="1.5"/>${bulbs}</svg>`;
+    host.innerHTML = `<svg viewBox="0 0 ${width} 66" preserveAspectRatio="xMinYMin slice"><path d="${wire}" fill="none" stroke="#252A30" stroke-width="1.5"/>${bulbs}</svg>`;
   }
 
   /* ---------- Music ---------- */
